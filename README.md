@@ -1,27 +1,23 @@
-# Defence Focus Club — Streamlit app
+# Defence Focus Club — TKMCE
 
-The original static DFC pages remain unchanged. This repository now also contains a Streamlit application in `app.py`.
+Official website source for Defence Focus Club, TKM College of Engineering.
 
-## Run locally
+The site is built as a responsive multi-page front end using HTML, CSS and JavaScript. The original DFC pages and branding are retained.
 
-```powershell
-pip install -r requirements.txt
-$env:DFC_ADMIN_PASSWORD="choose-a-strong-password"
-streamlit run app.py
-```
+## Pages
 
-## Deploy with Streamlit Community Cloud
+- Home
+- About
+- What We Do
+- Events
+- Executive Committee
+- The Services
+- Vision & Mission
 
-Create a Streamlit app using this repository, branch `main`, and entrypoint `app.py`. In App settings → Secrets, add:
+## Local preview
 
-```toml
-DFC_ADMIN_PASSWORD = "use-a-long-unique-password"
-```
+Open `index.html` in a browser, or use a local static server such as VS Code Live Server.
 
-## Features
+## Planned enhancements
 
-Home, About, Vision & Mission, Activities, Events, Services, Executive Committee and Noticeboard pages; password-protected admin content management; create/delete announcements, events, activities, services and team entries; edit About/Vision/Mission; JSON backup and restore.
-
-## Persistence
-
-Content is stored in `data/site_data.json`. This is suitable for local use, but Streamlit Community Cloud's local filesystem is not guaranteed to persist across restarts or redeployments. Use backups or connect a persistent database for production. Never commit admin passwords.
+The next website update is focused on richer motion and interactive sections, a consistent visual refresh across all pages, and a blog publishing experience supporting formatted text and media. A persistent backend is required for posts to be published and shared across visitors and devices.
