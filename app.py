@@ -11,29 +11,51 @@ LOGO_PATH = ROOT / "DFC LOGO.png"
 
 DEFAULT = {
     "announcements": [
-        {"title": "Welcome to Defence Focus Club", "body": "Explore our activities, events and initiatives at TKMCE.", "date": date.today().isoformat(), "tag": "Club update"}
+        {"title": "Welcome to Defence Focus Club", "body": "Follow this noticeboard for confirmed club announcements, programmes and opportunities.", "date": date.today().isoformat(), "tag": "Club update"}
     ],
     "events": [
-        {"title": "Defence Awareness Session", "category": "Talk", "date": "", "venue": "TKMCE", "description": "An interactive session on India's defence ecosystem and emerging technologies."},
-        {"title": "Technical & Innovation Forum", "category": "Workshop", "date": "", "venue": "TKMCE", "description": "A platform for students to explore defence technology, engineering and innovation."}
+        {"title": "Defence Career Orientation", "category": "Awareness", "date": "", "venue": "TKMCE", "description": "An introduction to career pathways, entry routes and the many ways students can serve."},
+        {"title": "Meet the Experts", "category": "Interaction", "date": "", "venue": "TKMCE", "description": "A platform for students to learn from experienced professionals and ask informed questions."},
+        {"title": "SSB & Leadership Workshop", "category": "Learning", "date": "", "venue": "TKMCE", "description": "Explore communication, teamwork, decision-making and the qualities of effective leadership."},
+        {"title": "Club Community Meet", "category": "Community", "date": "", "venue": "TKMCE", "description": "Connect with fellow students, share interests and plan future club initiatives together."}
     ],
     "activities": [
-        {"title": "Defence Awareness", "description": "Building informed perspectives on national security, defence services and strategic affairs."},
-        {"title": "Technology & Innovation", "description": "Exploring aerospace, electronics, robotics, cybersecurity and emerging defence technologies."},
-        {"title": "Community Engagement", "description": "Connecting students with meaningful campus initiatives, outreach and service."}
+        {"title": "Defence Awareness", "description": "Understand India's defence ecosystem, the services, important institutions and the role of national security."},
+        {"title": "Career Pathways", "description": "Learn about officer-entry routes, eligibility basics, selection stages and where to find official information."},
+        {"title": "Leadership & SSB", "description": "Build communication, confidence, teamwork and decision-making through guided learning activities."},
+        {"title": "Expert Interactions", "description": "Engage with knowledgeable speakers, alumni and guests to hear perspectives and ask meaningful questions."},
+        {"title": "Events & Workshops", "description": "Take part in talks, discussions, workshops and campus activities that turn curiosity into action."},
+        {"title": "Community & Service", "description": "Collaborate with peers, share knowledge and contribute to a respectful, service-minded campus culture."}
     ],
     "services": [
-        {"title": "Learning Resources", "description": "Curated learning opportunities and resources related to defence, engineering and technology."},
-        {"title": "Career Awareness", "description": "Awareness sessions about defence careers, technical roles, examinations and opportunities."},
-        {"title": "Student Collaboration", "description": "A space for students to collaborate on ideas, projects and club initiatives."}
+        {"title": "Indian Army", "description": "Land · Discipline · Courage · Duty", "image": "https://commons.wikimedia.org/wiki/Special:FilePath/An_Indian_Army_soldier_in_snow_camouflage.jpg?width=1400"},
+        {"title": "Indian Navy", "description": "Sea · Vigilance · Readiness · Resolve", "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Navy_MARCOS_boarding_on_FV_Omari.jpg?width=1400"},
+        {"title": "Indian Air Force", "description": "Air · Precision · Excellence · Innovation", "image": "https://commons.wikimedia.org/wiki/Special:FilePath/Indian_Air_Force_paratroopers_at_Air_Force_Day_Parade_2012.jpg?width=1400"}
     ],
     "team": [
-        {"name": "Dr. Sharos H", "role": "Faculty In-charge", "initials": "SH"},
-        {"name": "Kashinath", "role": "Student Coordinator", "initials": "K"}
+        {"name": "Dr. Sharos H", "role": "Faculty Coordinator · Assistant Professor, Department of Mechanical Engineering", "initials": "SH"},
+        {"name": "Kashinath", "role": "Student Coordinator", "initials": "K"},
+        {"name": "Adhi", "role": "Student Coordination Team", "initials": "A"},
+        {"name": "Akshay Das", "role": "Documentation", "initials": "AD"},
+        {"name": "Hemand", "role": "Documentation", "initials": "H"},
+        {"name": "Adithyan", "role": "Program Committee", "initials": "A"},
+        {"name": "Anna", "role": "Program Committee", "initials": "A"},
+        {"name": "Anusree", "role": "Program Committee", "initials": "A"},
+        {"name": "Akshith K", "role": "4th Year Representative", "initials": "AK"},
+        {"name": "Devna", "role": "4th Year Representative", "initials": "D"},
+        {"name": "Lubaba", "role": "3rd Year Representative", "initials": "L"},
+        {"name": "Aswin", "role": "2nd Year Representative", "initials": "A"},
+        {"name": "Amnith", "role": "Operations", "initials": "A"},
+        {"name": "Deeya DA", "role": "Operations", "initials": "D"},
+        {"name": "Dev Anand A L", "role": "Operations", "initials": "DA"},
+        {"name": "Krishnapriya V", "role": "Operations", "initials": "K"},
+        {"name": "Muhammed Afham C", "role": "Design & Media", "initials": "MA"},
+        {"name": "Sajna Stanly", "role": "Design & Media", "initials": "SS"},
+        {"name": "Mohammed Sinan", "role": "Design & Media", "initials": "MS"}
     ],
-    "about": "Defence Focus Club (DFC) at TKM College of Engineering is a student initiative that encourages awareness, learning and innovation around India's defence ecosystem. The club brings together students interested in national security, defence technology, engineering and service.",
-    "vision": "To nurture informed, responsible and technically capable students who understand the role of defence, innovation and national service.",
-    "mission": "Promote defence awareness, encourage technical exploration, connect students with learning opportunities and create a collaborative platform for meaningful initiatives."
+    "about": "Defence Focus Club (DFC), TKMCE, brings students together to explore defence careers, learn from experts and build leadership through awareness, teamwork and purposeful activities.",
+    "vision": "To build an informed, confident and service-minded student community that recognises the value of national security, discipline and leadership.",
+    "mission": "To connect students with defence knowledge and opportunities through guidance, awareness programmes, skill development and meaningful collaboration."
 }
 
 def load_data():
@@ -48,7 +70,7 @@ def load_data():
 def save_data(data):
     DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
-st.set_page_config(page_title="Defence Focus Club | TKMCE", page_icon="🛡️", layout="wide", initial_sidebar_state="expanded")
+st.set_page_config(page_title="Defence Focus Club | TKMCE", page_icon="DFC LOGO.png", layout="wide", initial_sidebar_state="expanded")
 data = load_data()
 
 st.markdown("""
@@ -163,8 +185,17 @@ elif page == "Events":
         st.info("No events have been published yet.")
 
 elif page == "Services":
-    heading("HOW WE HELP", "Resources & opportunities")
-    cards(data["services"])
+    heading("THE INDIAN ARMED FORCES", "Three services. One purpose.", "Explore the Army, Navy and Air Force through selected public imagery.")
+    for i in range(0, len(data["services"]), 3):
+        cols = st.columns(3)
+        for col, item in zip(cols, data["services"][i:i+3]):
+            with col:
+                if item.get("image"):
+                    st.image(item["image"], use_container_width=True)
+                st.markdown(f'<div class="card"><span class="pill">0{i+1} / SERVICE</span><h3>{item["title"]}</h3><p>{item["description"]}</p></div>', unsafe_allow_html=True)
+    st.markdown("### Strength through self-reliance")
+    st.write("Learn about India's defence ecosystem, public institutions and the role of innovation in national capability.")
+    st.link_button("Explore Defence Track AI", "https://defencetrackai.vercel.app", use_container_width=False)
 
 elif page == "Executive Committee":
     heading("THE PEOPLE", "Faculty & Executive Committee")
