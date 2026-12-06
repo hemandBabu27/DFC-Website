@@ -7,7 +7,7 @@ import streamlit as st
 ROOT = Path(__file__).parent
 DATA_FILE = ROOT / "data" / "site_data.json"
 DATA_FILE.parent.mkdir(exist_ok=True)
-LOGO = "DFC LOGO.png"
+LOGO_PATH = ROOT / "DFC LOGO.png"
 
 DEFAULT = {
     "announcements": [
@@ -79,8 +79,8 @@ div.stButton>button{border-radius:9px;font-weight:700;border:1px solid #24558a}
 """, unsafe_allow_html=True)
 
 with st.sidebar:
-    if Path(LOGO).exists():
-        st.image(LOGO, width=110)
+    if LOGO_PATH.is_file():
+        st.image(str(LOGO_PATH), width=120)
     st.markdown("## DEFENCE FOCUS CLUB")
     st.caption("TKM College of Engineering")
     page = st.radio("NAVIGATION", ["Home", "About", "Vision & Mission", "Activities", "Events", "Services", "Executive Committee", "Noticeboard", "Admin"], label_visibility="visible")
@@ -102,7 +102,15 @@ def cards(items, tag=None):
             st.markdown(f'<div class="card"><span class="pill">{tag or item.get("category","DFC")}</span><h3>{item.get("title", item.get("name",""))}</h3><p>{item.get("description", item.get("body", item.get("role","")))}</p></div>', unsafe_allow_html=True)
 
 if page == "Home":
-    st.markdown('<div class="hero"><div class="eyebrow">TKM College of Engineering · Student Initiative</div><h1>DEFENCE<br>FOCUS CLUB</h1><p>Awareness. Technology. Innovation. Service.<br>A student platform to explore India's defence ecosystem and the engineering shaping its future.</p></div>', unsafe_allow_html=True)
+    if LOGO_PATH.is_file():
+        logo_col, hero_col = st.columns([1, 4], vertical_alignment="center")
+        with logo_col:
+            st.image(str(LOGO_PATH), width=150)
+        with hero_col:
+            st.markdown("""<div class="hero"><div class="eyebrow">TKM College of Engineering · Student Initiative</div><h1>DEFENCE<br>FOCUS CLUB</h1><p>Awareness. Technology. Innovation. Service.<br>A student platform to explore India's defence ecosystem and the engineering shaping its future.</p></div>""", unsafe_allow_html=True)
+    else:
+        st.warning("DFC logo file is missing. Please ensure 'DFC LOGO.png' remains in the repository root.")
+        st.markdown("""<div class="hero"><div class="eyebrow">TKM College of Engineering · Student Initiative</div><h1>DEFENCE<br>FOCUS CLUB</h1><p>Awareness. Technology. Innovation. Service.<br>A student platform to explore India's defence ecosystem and the engineering shaping its future.</p></div>""", unsafe_allow_html=True)
     c1,c2,c3 = st.columns(3)
     c1.metric("Focus areas", len(data["activities"]))
     c2.metric("Upcoming events", len([e for e in data["events"] if e.get("date")]))
