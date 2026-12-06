@@ -195,7 +195,7 @@ elif page == "Services":
                 st.markdown(f'<div class="card"><span class="pill">0{i+1} / SERVICE</span><h3>{item["title"]}</h3><p>{item["description"]}</p></div>', unsafe_allow_html=True)
     st.markdown("### Strength through self-reliance")
     st.write("Learn about India's defence ecosystem, public institutions and the role of innovation in national capability.")
-    st.link_button("Explore Defence Track AI", "https://defencetrackai.vercel.app", use_container_width=False)
+    st.caption("Purpose · Discipline · Service")
 
 elif page == "Executive Committee":
     heading("THE PEOPLE", "Faculty & Executive Committee")
